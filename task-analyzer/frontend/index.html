@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Task Analyzer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <header>
+        <h1>Smart Task Analyzer</h1>
+        <p>Prioritize your tasks intelligently</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Input Section -->
+        <section class="input-section">
+            <h2>Enter Tasks</h2>
+
+            <form id="taskForm">
+                <input type="text" id="title" placeholder="Task Title" required>
+                <input type="date" id="dueDate" required>
+                <input type="number" id="hours" placeholder="Estimated Hours" min="1" required>
+                <input type="number" id="importance" placeholder="Importance (1–10)" min="1" max="10" required>
+                <input type="text" id="dependencies" placeholder="Dependencies (comma separated IDs)">
+                
+                <button type="button" onclick="addTask()">Add Task</button>
+            </form>
+
+            <h3>Bulk JSON Input</h3>
+            <textarea id="bulkInput" placeholder='[ { "title": "...", "due_date": "2025-01-01", ... } ]'></textarea>
+
+            <button class="analyze-btn" onclick="analyze()">Analyze Tasks</button>
+        </section>
+
+        <!-- Output Section -->
+        <section class="output-section">
+            <h2>Results</h2>
+            <div id="results"></div>
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>

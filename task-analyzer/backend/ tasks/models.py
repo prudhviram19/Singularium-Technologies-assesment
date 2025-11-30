@@ -1,0 +1,15 @@
+from django.db import models
+
+class Task(models.Model):
+    """
+    Not used directly in the core assignment (API works on JSON),
+    but required per the problem statement and useful for future expansion.
+    """
+    title = models.CharField(max_length=200)
+    due_date = models.DateField()
+    importance = models.IntegerField(default=5)
+    estimated_hours = models.IntegerField(default=1)
+    dependencies = models.JSONField(default=list, blank=True)
+
+    def __str__(self):
+        return self.title
